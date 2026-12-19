@@ -84,8 +84,11 @@ h1,h2,h3,.tag{text-wrap:balance}
 .window img{width:100%;aspect-ratio:1512/945;object-fit:cover}
 
 /* Navigation */
-.nav{position:sticky;top:0;z-index:30;height:52px;background:rgba(251,251,253,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);transition:box-shadow .3s}
+.nav{position:sticky;top:0;z-index:30;height:52px;background:rgba(251,251,253,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);transition:box-shadow .3s,background-color .3s}
 .nav.scrolled{box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.nav.dark{background:rgba(22,22,23,.78)}
+.nav.dark.scrolled{box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.nav.dark .brand,.nav.dark nav a{color:#f5f5f7}
 .nav .wrap{display:flex;align-items:center;height:100%;gap:26px}
 .brand{display:flex;align-items:center;gap:9px;color:var(--ink);font-weight:600;font-size:20px;letter-spacing:-.02em;margin-inline-end:auto}
 .brand:hover{text-decoration:none}
@@ -775,7 +778,12 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
 
   // The bar at the top gets a hairline once you scroll.
   const nav = document.getElementById('nav');
-  const onScroll = () => nav.classList.toggle('scrolled', scrollY > 8);
+  // Over the black sections it turns dark too, so it never sits grey on black.
+  const nights = [...document.querySelectorAll('.night')];
+  const onScroll = () => {
+    nav.classList.toggle('scrolled', scrollY > 8);
+    nav.classList.toggle('dark', nights.some((s) => { const r = s.getBoundingClientRect(); return r.top <= 26 && r.bottom >= 26; }));
+  };
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
   // Light and dark: the same TP Home, side by side.
