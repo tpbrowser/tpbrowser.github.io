@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="TP Browser on Android, iPhone, iPad, Mac and Windows">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"TP Browser","alternateName":"TP Browser by Tonpoon","url":"https://tpbrowser.github.io/"},{"@type":"SoftwareApplication","name":"TP Browser","url":"https://tpbrowser.github.io/","applicationCategory":"BrowserApplication","image":"https://tpbrowser.github.io/img/icon-512.png","operatingSystem":"Android, iOS, iPadOS, macOS, Windows","description":"A fast, good-looking browser with built-in AI, an ad blocker, TP QR, friends and offline games.","author":{"@type":"Person","name":"Tonpoon"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
-<meta name="theme-color" content="#15113a">
+<meta name="theme-color" content="#fbfbfd">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="/img/icon.svg" type="image/svg+xml">
@@ -26,262 +26,473 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/desk-home-2016.webp" imagesrcset="img/desk-home-1008.webp 1008w, img/desk-home-2016.webp 2016w" imagesizes="(max-width: 1060px) 94vw, 1000px">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f3f8,#0f0e17);--card:light-dark(#fff,#1b1a26);--ink:light-dark(#17151f,#f1f0f6);--dim:light-dark(#5d5a6b,#a9a6b8);--line:light-dark(#e3e1ec,#2b2938);--violet:light-dark(#6d3cff,#9b7bff);--night:#15113a;--glow:light-dark(#ebe4ff,#251d52)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* TP Browser: one light page with black "night" sections, SF on Apple devices and Inter everywhere else. */
+:root{
+  color-scheme:light;
+  --paper:#fbfbfd;--mist:#f5f5f7;--ink:#1d1d1f;--graphite:#6e6e73;--hair:#d2d2d7;
+  --violet:#6a3df0;--violet-deep:#5428e0;--lilac:#b9a6ff;
+  --night:#000;--night-ink:#f5f5f7;--night-dim:#a1a1a6;--night-tile:#161617;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Segoe UI Variable Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --r-tile:30px;--r-card:24px;
+  --pad:clamp(88px,11vw,156px);
+}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.05;margin:0;letter-spacing:-.02em}
-h2{font-size:clamp(32px,5vw,48px);font-weight:800}
-a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:transform .2s,box-shadow .2s,background .2s}
-.btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #a78bfa;outline-offset:3px}
-.btn.main{background:linear-gradient(135deg,#7c4dff,#3b82f6);color:#fff;box-shadow:0 12px 30px rgba(92,64,240,.35)}
-.btn.main:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(92,64,240,.45)}
-.btn svg{width:20px;height:20px;flex:none}
-.kicker{color:var(--violet);font-weight:700;font-size:15px;margin:0 0 10px}
-.phone{border-radius:44px;padding:9px;background:#0b0a12;box-shadow:0 0 0 1.5px #2c2a38 inset,0 30px 70px rgba(10,6,40,.45);aspect-ratio:390/844}
-.phone img{display:block;width:100%;height:100%;border-radius:36px;object-fit:cover}
-.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
-</style>
-</head>
-<body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="tpg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#3b9cf5"/></linearGradient><symbol id="logo" viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="url(#tpg)"/><ellipse cx="51" cy="55" rx="41" ry="13" transform="rotate(-16 51 55)" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="3.2"/><text x="49" y="69" text-anchor="middle" font-family="system-ui,-apple-system,Roboto,Arial,sans-serif" font-weight="900" font-size="47" fill="#fff" letter-spacing="-2">TP</text><circle cx="81" cy="21" r="5.5" fill="#fff"/></symbol></defs></svg>
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.47 var(--sans);letter-spacing:-.012em;-webkit-font-smoothing:antialiased;font-optical-sizing:auto;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:700}
+p{margin:0}
+a{color:var(--violet);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:6px}
+.night :focus-visible{outline-color:var(--lilac)}
+.wrap{width:min(1180px,100% - 44px);margin-inline:auto}
+.narrow{width:min(860px,100% - 44px);margin-inline:auto}
+.center{text-align:center}
+.feature{color:var(--violet);font-size:clamp(19px,1.8vw,24px);font-weight:600;letter-spacing:-.01em;margin-bottom:10px}
+.night .feature{color:var(--lilac)}
+h2{font-size:clamp(40px,6.2vw,80px);line-height:1.04;letter-spacing:-.035em}
+.lede{font-size:clamp(19px,1.75vw,24px);line-height:1.38;color:var(--graphite);font-weight:500;letter-spacing:-.015em;margin-top:22px}
+.night .lede{color:var(--night-dim)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;background:var(--violet);color:#fff;font:600 17px/1 var(--sans);letter-spacing:-.01em;border:0;cursor:pointer;text-decoration:none;transition:background-color .2s}
+.btn:hover{background:var(--violet-deep);text-decoration:none}
+.btn.ghost{background:transparent;color:var(--violet);box-shadow:inset 0 0 0 1.5px currentColor}
+.btn.ghost:hover{background:rgba(106,61,240,.08)}
+.more{font-size:clamp(17px,1.5vw,21px);font-weight:500}
+.fine{font-size:13px;line-height:1.45;color:var(--graphite)}
+.night .fine{color:var(--night-dim)}
+.night{background:var(--night);color:var(--night-ink)}
+.night a:not(.btn){color:var(--lilac)}
+section{position:relative}
+.band{padding-block:var(--pad);overflow-x:clip}
+h1,h2,h3,.tag{text-wrap:balance}
+.lede,.sub,p{text-wrap:pretty}
+.mist{background:var(--mist)}
 
-<style>
-.top{position:sticky;top:0;z-index:20;background:color-mix(in oklab,var(--night) 84%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);color:#fff}
-.top .wrap{display:flex;align-items:center;gap:20px;height:64px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;margin-inline-end:auto}
-.brand svg{width:36px;height:36px}
-.top nav{display:flex;gap:22px;font-weight:600;font-size:15px}
-.top nav a{text-decoration:none;opacity:.82}
-.top nav a:hover{opacity:1}
-.top .btn{min-height:42px;padding:0 18px;font-size:15px}
-@media(max-width:900px){.top nav{display:none}}
-</style>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="TP Browser home"><svg aria-hidden="true"><use href="#logo"/></svg>TP Browser</a>
-    <nav aria-label="Sections">
-      <a href="#ai">TP AI</a>
-      <a href="#qr">TP QR</a>
-      <a href="#friends">Friends</a>
-      <a href="#try">Try Graphics</a>
-      <a href="#faq">Questions</a>
-    </nav>
-    <a class="btn main" href="#download" id="nav-dl">Download</a>
-  </div>
-</header>
+/* Device frames (drawn here, not photos) */
+.laptop{position:relative;margin:0 auto}
+.laptop .screen{background:#0e0e10;padding:1.25% 1.25% 1.6%;border-radius:clamp(12px,2.2vw,26px) clamp(12px,2.2vw,26px) 0 0;box-shadow:inset 0 0 0 1px #2a2a2e}
+.laptop .screen img{width:100%;border-radius:clamp(3px,.5vw,6px);aspect-ratio:1512/945;object-fit:cover}
+.laptop .base{position:relative;height:clamp(9px,1.5vw,18px);margin:0 -7%;border-radius:0 0 50% 50%/0 0 100% 100%;background:linear-gradient(#ececf0 0,#d1d1d7 45%,#a9a9b1 100%)}
+.laptop .base::before{content:"";position:absolute;left:50%;top:0;width:15%;height:45%;transform:translateX(-50%);border-radius:0 0 12px 12px;background:linear-gradient(#b6b6be,#cfcfd5)}
+.phone{border-radius:clamp(26px,4.6vw,48px);padding:clamp(5px,.9vw,10px);background:#0e0e10;box-shadow:inset 0 0 0 1.5px #2c2c31,0 30px 60px -20px rgba(20,10,60,.45);aspect-ratio:390/844}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:clamp(21px,3.8vw,39px)}
+.window{border-radius:clamp(10px,1.4vw,16px);overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 40px 100px -30px rgba(120,90,255,.45)}
+.window img{width:100%;aspect-ratio:1512/945;object-fit:cover}
 
-<style>
-.hero{position:relative;background:var(--night);color:#fff;overflow:hidden;isolation:isolate}
-.hero::before,.hero::after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(70px);opacity:.75;animation:drift 18s ease-in-out infinite alternate}
-.hero::before{width:620px;height:620px;left:-160px;top:-180px;background:#6d3cff}
-.hero::after{width:560px;height:560px;right:-140px;bottom:-220px;background:#1f7bff;animation-delay:-9s}
-@keyframes drift{to{transform:translate(60px,40px) scale(1.12)}}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:center;padding-top:64px}
-.hero h1{font-size:clamp(46px,7vw,76px);font-weight:800;letter-spacing:-.035em}
-.hero .lead{font-size:clamp(18px,2.2vw,21px);line-height:1.5;color:#d9d4ff;max-width:34ch;margin:18px 0 28px}
-.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
-.hero .ghost{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28)}
-.hero .ghost:hover{background:rgba(255,255,255,.2)}
-.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:26px 0 8px;color:#bdb6f2;font-size:14.5px;font-weight:600}
-.facts span{display:flex;align-items:center;gap:7px}
-.facts span::before{content:"";width:7px;height:7px;border-radius:50%;background:#8ee6b4}
-.shot-note{font-size:13px;color:#9d96d8;margin:0 0 64px}
-.phones{display:grid;justify-items:center;align-items:start;margin-bottom:-170px}
-.phones>.phone{grid-area:1/1;width:clamp(200px,24vw,300px)}
-.phones>.phone:nth-child(1){transform:translate(-60%,64px) rotate(-8deg) scale(.86)}
-.phones>.phone:nth-child(2){z-index:2;animation:float 7s ease-in-out infinite}
-.phones>.phone:nth-child(3){transform:translate(60%,64px) rotate(8deg) scale(.86)}
-@keyframes float{50%{transform:translateY(-10px)}}
-@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-top:44px}.shot-note{margin-bottom:8px}.phones{margin-bottom:-140px}.phones>.phone{width:clamp(190px,50vw,260px)}.phones>.phone:nth-child(1){transform:translate(-52%,56px) rotate(-8deg) scale(.86)}.phones>.phone:nth-child(3){transform:translate(52%,56px) rotate(8deg) scale(.86)}}
-</style>
-<section class="hero" id="top">
-  <div class="wrap">
-    <div>
-      <h1>TP Browser</h1>
-      <p class="lead">A fast, good-looking browser with built-in AI, an ad blocker, TP QR codes, friends and games that work offline.</p>
-      <div class="ctas">
-        <a class="btn main" href="#download" id="hero-dl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg><span>Download for free</span></a>
-        <a class="btn ghost" href="#try">Try the Graphics slider</a>
-      </div>
-      <div class="facts"><span>Android, iPhone, iPad, Mac and Windows</span><span>Updates itself</span><span>Free, no ads</span></div>
-      <p class="shot-note">Real TP Browser screens, with sample names.</p>
-    </div>
-    <div class="phones" aria-label="TP Browser on three phones: TP AI, the home page and a TP account">
-      <div class="phone"><img src="img/ai.webp" alt="TP AI summarizing a page about how bees make honey" width="390" height="844"></div>
-      <div class="phone"><img src="img/home.webp" alt="TP Browser's home page with the time, weather, air quality, Focus and TP Shield cards" width="390" height="844"></div>
-      <div class="phone"><img src="img/account.webp" alt="A TP account with a friend code, a friend request and a friends list" width="390" height="844"></div>
-    </div>
-  </div>
-</section>
+/* Navigation */
+.nav{position:sticky;top:0;z-index:30;height:52px;background:rgba(251,251,253,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);transition:box-shadow .3s}
+.nav.scrolled{box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.nav .wrap{display:flex;align-items:center;height:100%;gap:26px}
+.brand{display:flex;align-items:center;gap:9px;color:var(--ink);font-weight:600;font-size:20px;letter-spacing:-.02em;margin-inline-end:auto}
+.brand:hover{text-decoration:none}
+.brand svg{width:28px;height:28px}
+.nav nav{display:flex;gap:24px}
+.nav nav a{color:var(--ink);font-size:13px;opacity:.8}
+.nav nav a:hover{opacity:1;text-decoration:none}
+.nav .btn{min-height:30px;padding:0 14px;font-size:13px;font-weight:500}
+@media(max-width:860px){.nav nav{display:none}}
 
-<style>
-.strip{padding:56px 0 30px}
-.strip ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
-.strip li{background:var(--card);border-radius:22px;box-shadow:0 1px 2px rgba(25,20,60,.05),0 10px 26px rgba(25,20,60,.06);transition:transform .25s,box-shadow .25s}
-.strip li:hover{transform:translateY(-4px);box-shadow:0 1px 2px rgba(25,20,60,.05),0 18px 34px rgba(25,20,60,.1)}
-.strip a{text-decoration:none;display:block;padding:18px 16px;height:100%}
-.strip svg{width:30px;height:30px;color:var(--violet);margin-bottom:8px}
-.strip b{display:block;font-size:16px}
-.strip small{display:block;color:var(--dim);font-size:13.5px;line-height:1.4;margin-top:2px}
-@media(max-width:1000px){.strip ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:560px){.strip{padding-top:40px}.strip ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-<section class="strip" aria-label="Highlights">
-  <div class="wrap">
-    <ul>
-      <li><a href="#ai"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.1 6.2L20 10l-5.9 1.9L12 18l-2.1-6.1L4 10l5.9-1.8z"/><path d="M19 15l.9 2.4 2.1.6-2.1.7L19 21l-.9-2.3-2.1-.7 2.1-.6z"/></svg><b>TP AI</b><small>Summaries and answers, free</small></a></li>
-      <li><a href="#home-page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke-linecap="round"/></svg><b>TP Shield</b><small>Blocks ads and trackers</small></a></li>
-      <li><a href="#qr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v.01M17 20h4M20 17v3" stroke-linecap="round"/></svg><b>TP QR</b><small>Make and scan QR codes</small></a></li>
-      <li><a href="#friends"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.8 19.5c.6-3.1 3.1-4.9 6.2-4.9s5.6 1.8 6.2 4.9"/><path d="M15.5 5.2a3.4 3.4 0 0 1 0 6.6"/><path d="M17.6 14.9c2 .6 3.3 2.2 3.7 4.6"/></svg><b>Friends</b><small>Add friends, send pages</small></a></li>
-      <li><a href="#try"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="10" rx="5"/><path d="M8 10v4M6 12h4"/><circle cx="16" cy="11" r=".6" fill="currentColor"/><circle cx="18" cy="13" r=".6" fill="currentColor"/></svg><b>Arcade</b><small>Games that work offline</small></a></li>
-      <li><a href="#try"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><b>Liquid Glass</b><small>From fast to Beyond</small></a></li>
-    </ul>
-  </div>
-</section>
+/* Hero */
+.hero{padding:clamp(48px,6vw,84px) 0 clamp(64px,8vw,110px);text-align:center;overflow:clip;isolation:isolate}
+.hero h1{font-size:clamp(60px,10vw,132px);line-height:.98;letter-spacing:-.045em;font-weight:700}
+.hero .tag{font-size:clamp(24px,3.4vw,44px);line-height:1.12;letter-spacing:-.03em;font-weight:600;margin-top:clamp(10px,1.4vw,18px)}
+.hero .sub{max-width:34em;margin:18px auto 0;font-size:clamp(17px,1.5vw,21px);color:var(--graphite);line-height:1.42}
+.ctas{display:flex;flex-wrap:wrap;gap:14px 30px;justify-content:center;align-items:center;margin-top:34px}
+.stage{position:relative;width:min(1000px,94vw);margin:clamp(44px,5vw,64px) auto 0}
+.stage::before{content:"";position:absolute;z-index:-1;inset:-14% -18% -10%;background:radial-gradient(42% 46% at 26% 42%,rgba(150,120,255,.38),transparent 70%),radial-gradient(40% 44% at 76% 36%,rgba(90,160,255,.32),transparent 70%),radial-gradient(36% 40% at 55% 82%,rgba(236,140,255,.22),transparent 70%);filter:blur(20px)}
+.stage .phone{position:absolute;width:21%;right:-3.5%;bottom:-9%}
+.platforms{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 30px;list-style:none;padding:0;margin:clamp(56px,7vw,84px) 0 0;color:var(--graphite);font-size:17px;font-weight:500}
+.platforms li{display:flex;align-items:center;gap:8px}
+.platforms svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@supports (animation-timeline:view()){
+  @media(prefers-reduced-motion:no-preference){
+    .stage .laptop{transform-origin:50% 100%;animation:open linear both;animation-timeline:view();animation-range:entry 0% cover 42%}
+    .stage .phone{animation:rise linear both;animation-timeline:view();animation-range:entry 10% cover 46%}
+  }
+}
+@keyframes open{from{transform:perspective(1800px) rotateX(24deg) scale(.9)}to{transform:none}}
+@keyframes rise{from{transform:translateY(22%)}to{transform:none}}
 
-<style>
-.band{padding:72px 0}
-.band .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
-.band.flip .wrap>.pic{order:2}
-.band .pic{display:flex;justify-content:center;position:relative}
-.band .pic::before{content:"";position:absolute;inset:8% 10%;border-radius:50%;background:var(--glow);filter:blur(10px);z-index:-1}
-.band .phone{width:min(320px,78vw);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.band .phone:hover{transform:rotate(-2deg) translateY(-6px)}
-.band p.intro{font-size:18px;color:var(--dim);max-width:46ch;margin:16px 0 22px}
-.band ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
-.band li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start}
-.band li::before{content:"";width:24px;height:24px;margin-top:1px;border-radius:50%;background:#6d3cff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/15px no-repeat}
-.band li b{display:block}
-.band li span{color:var(--dim);font-size:15.5px}
-.band .fine{font-size:14px;color:var(--dim);margin-top:20px}
-@media(max-width:860px){.band{padding:48px 0}.band .wrap{grid-template-columns:1fr;gap:32px}.band.flip .wrap>.pic{order:0}}
-</style>
-<section class="band" id="ai">
-  <div class="wrap">
-    <div class="pic rv"><div class="phone"><img src="img/ai.webp" alt="TP AI chat explaining a web page in three points, then answering a follow-up question" width="390" height="844"></div></div>
-    <div class="rv">
-      <p class="kicker">TP AI</p>
-      <h2>Ask about any page</h2>
-      <p class="intro">Tap ✦ and TP AI reads the page you're on. It sums it up, answers your questions and explains the hard parts.</p>
-      <ul>
-        <li><div><b>Summaries in a tap</b><span>Long articles in a few clear points.</span></div></li>
-        <li><div><b>Talk to it</b><span>Ask with the mic and it answers out loud. Type and it stays quiet.</span></div></li>
-        <li><div><b>Your chats stay on your phone</b><span>Everyone who uses the phone gets their own chat.</span></div></li>
-        <li><div><b>Free, no setup</b><span>It works as soon as you install TP Browser.</span></div></li>
-      </ul>
-      <p class="fine">TP AI runs on open AI models, such as OpenAI's gpt-oss and Meta's Llama, served by Groq.</p>
-    </div>
-  </div>
-</section>
+/* Highlights */
+.hl-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px;margin-bottom:clamp(30px,4vw,52px)}
+.hl-head h2{font-size:clamp(36px,5vw,64px)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(300px,auto);gap:clamp(14px,1.6vw,22px)}
+.tile{position:relative;overflow:hidden;border-radius:var(--r-tile);background:var(--mist);padding:clamp(26px,3vw,40px);display:flex;flex-direction:column}
+.tile h3{font-size:clamp(26px,2.6vw,34px);line-height:1.1;letter-spacing:-.03em}
+.tile p{margin-top:10px;color:var(--graphite);font-size:17px;max-width:24em}
+.tile.ai{grid-column:span 2;grid-row:span 2;background:var(--night);color:var(--night-ink);text-align:center;align-items:center}
+.tile.ai p{color:var(--night-dim)}
+.tile.ai .spark{font-size:46px;line-height:1;margin-bottom:14px;background:linear-gradient(135deg,#a78bfa,#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tile.ai .phone{width:min(300px,52%);margin:clamp(28px,4vw,44px) auto -26%;box-shadow:inset 0 0 0 1.5px #2c2c31,0 0 80px rgba(120,90,255,.35)}
+.tile .glyph{width:54px;height:54px;margin-bottom:auto;color:var(--violet)}
+.tile .glyph svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tile.shield h3,.tile.focus h3{margin-top:36px}
+.tile.qr{grid-row:span 2}
+.tile.qr .phone{width:min(250px,74%);margin:34px auto -40%}
+.tile.arcade,.tile.glass{grid-column:span 2}
+.tile.arcade{padding-bottom:0}
+.tile.arcade .shot{margin:28px -2% 0 18%;border-radius:14px 0 0 0;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 20px 50px -20px rgba(40,20,120,.35);flex:1;min-height:200px}
+.tile.arcade .shot img{width:100%;height:100%;object-fit:cover;object-position:40% 0}
+.tile.glass{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:28px;min-height:340px;padding-right:0;padding-bottom:0;color:#fff;background:#140c34}
+.tile.glass .txt{display:flex;flex-direction:column;padding-bottom:clamp(26px,3vw,40px)}
+.tile.glass p{color:rgba(255,255,255,.78)}
+.tile.glass a{color:#d9ceff;margin-top:auto;padding-top:20px;font-weight:500;font-size:17px}
+.tile.glass .shot{align-self:end;margin-top:clamp(26px,3vw,40px);border-radius:14px 0 0 0;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 0 80px rgba(150,110,255,.45)}
+.tile.glass .shot img{width:100%;aspect-ratio:1.5;object-fit:cover;object-position:60% 0}
+@media(max-width:980px){
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tile.ai{grid-column:span 2;grid-row:auto}
+  .tile.qr{grid-row:span 2}
+  .tile.arcade,.tile.glass{grid-column:span 2}
+}
+@media(max-width:640px){
+  .tiles{grid-template-columns:1fr;grid-auto-rows:auto}
+  .tile.ai,.tile.arcade,.tile.glass{grid-column:auto}
+  .tile.qr{grid-row:auto}
+  .tile{min-height:260px}
+  .tile.ai .phone{width:62%;margin-bottom:-34%}
+  .tile.qr .phone{width:60%;margin-bottom:-52%}
+  .tile.arcade .shot{margin-left:10%;min-height:180px}
+  .tile.glass{grid-template-columns:1fr;gap:0}
+  .tile.glass .shot{margin-left:10%}
+}
 
-<section class="band flip" id="home-page">
-  <div class="wrap">
-    <div class="pic rv"><div class="phone"><img src="img/home-dark.webp" alt="The home page at night with weather, air quality, a Focus streak and the number of ads TP Shield blocked this week" width="390" height="844"></div></div>
-    <div class="rv">
-      <p class="kicker">Home page and TP Shield</p>
-      <h2>Everything at a glance</h2>
-      <p class="intro">Your home page shows the time, the weather, the air quality and your favorites. TP Shield blocks ads and trackers on every site.</p>
-      <ul>
-        <li><div><b>TP Shield</b><span>Blocks ads and trackers and skips YouTube ads. Turn it off for one site in a tap.</span></div></li>
-        <li><div><b>Weather and air quality</b><span>Today's weather and PM2.5 for your city.</span></div></li>
-        <li><div><b>Focus mode</b><span>Pauses distracting sites for 25 minutes and keeps your streak.</span></div></li>
-        <li><div><b>Reading made easy</b><span>Reader view, Listen to have pages read out loud, Translate, and dark mode for bright sites.</span></div></li>
-      </ul>
-    </div>
-  </div>
-</section>
+/* TP AI */
+.ai-shot{width:min(1060px,94vw);margin:clamp(52px,6vw,80px) auto 0}
+.points{list-style:none;padding:0;margin:0;display:grid;gap:clamp(28px,3vw,44px) clamp(24px,3vw,48px)}
+.points.four{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(52px,6vw,80px)}
+.points.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.points b{display:block;font-size:19px;font-weight:600;letter-spacing:-.015em;margin-bottom:6px}
+.points span{color:var(--graphite)}
+.night .points span{color:var(--night-dim)}
+.points .ic{display:block;width:34px;height:34px;margin-bottom:14px;color:var(--violet)}
+.night .points .ic{color:var(--lilac)}
+.points .ic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ai-fine{margin-top:clamp(40px,5vw,64px)}
+@media(max-width:900px){.points.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.points.four,.points.two{grid-template-columns:1fr}}
 
-<section class="band" id="qr">
-  <div class="wrap">
-    <div class="pic rv"><div class="phone"><img src="img/tpqr.webp" alt="A TP QR code in TP Browser's colours with the TP logo in the middle" width="390" height="844"></div></div>
-    <div class="rv">
-      <p class="kicker">TP QR</p>
-      <h2>QR codes with a surprise</h2>
-      <p class="intro">Share any page as a QR code. Switch to TP QR and it gets TP's colours and logo, and only TP Browser can open it.</p>
-      <ul>
-        <li><div><b>A TP QR animation</b><span>Scan a TP QR in TP Browser and it bursts into sparks that swirl into the TP logo.</span></div></li>
-        <li><div><b>Safe links</b><span>TP shows where a link goes before anything opens.</span></div></li>
-        <li><div><b>Reads more than links</b><span>Wi-Fi codes, phone numbers, emails, places and PromptPay codes. It can scan a screenshot too.</span></div></li>
-      </ul>
-    </div>
-  </div>
-</section>
+/* Home page and TP Shield */
+.split-head{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px 64px;align-items:end}
+.split-head .lede{margin-top:0}
+.look{display:flex;justify-content:center;margin:clamp(44px,5vw,64px) 0 26px}
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:var(--mist);box-shadow:inset 0 0 0 1px rgba(0,0,0,.05)}
+.seg button{min-height:40px;padding:0 22px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:500 15px var(--sans);cursor:pointer;transition:background-color .25s,box-shadow .25s}
+.seg button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.06)}
+.look-shot{position:relative;width:min(1000px,94vw);margin:0 auto}
+.look-shot .pics{position:relative}
+.look-shot .dark{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s ease}
+.look-shot.is-dark .dark{opacity:1}
+.home-points{margin-top:clamp(52px,6vw,76px)}
+@media(max-width:860px){.split-head{grid-template-columns:1fr}}
 
-<section class="band flip" id="friends">
-  <div class="wrap">
-    <div class="pic rv"><div class="phone"><img src="img/account.webp" alt="A TP account screen with a friend code, a friend request from Mai, a page sent by a friend and a friends list" width="390" height="844"></div></div>
-    <div class="rv">
-      <p class="kicker">TP account</p>
-      <h2>Your friends, on every device</h2>
-      <p class="intro">Sign in with Google and your favorites and settings match on your phone and your iPad. Then add your friends.</p>
-      <ul>
-        <li><div><b>Friend codes and friend QRs</b><span>Friends type your code or scan your friend QR. Nobody becomes your friend until you say yes.</span></div></li>
-        <li><div><b>Send a page to a friend</b><span>It shows up right in their TP Browser.</span></div></li>
-        <li><div><b>Private by design</b><span>Your email is never shown. People only see your name and photo if they have your friend code. Block anyone, any time.</span></div></li>
-      </ul>
-    </div>
-  </div>
-</section>
+/* TP QR and friends */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,110px);align-items:center}
+.duo .phones{position:relative;display:flex;justify-content:center}
+.duo .phone{width:min(330px,72%)}
+.duo .points{margin-top:clamp(36px,4vw,52px)}
+.duo.flip .phones{order:2}
+@media(max-width:860px){.duo{grid-template-columns:1fr}.duo.flip .phones{order:0}.duo .phone{width:min(300px,70%)}}
 
-<style>
-.try{background:var(--night);color:#fff;padding:80px 0;position:relative;overflow:hidden;isolation:isolate}
-.try .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:48px;align-items:center}
-.try .kicker{color:#b9a6ff}
-.try p.intro{font-size:18px;color:#d9d4ff;max-width:44ch;margin:16px 0 22px}
-.try ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;color:#e3dfff;font-size:15.5px}
-.try li b{color:#fff}
-.demo{position:relative;border-radius:34px;overflow:hidden;min-height:520px;padding:26px;display:flex;flex-direction:column;gap:14px;background:#120d36;box-shadow:0 30px 80px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.12);touch-action:manipulation;-webkit-user-select:none;user-select:none}
+/* Graphics */
+.gfx{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center}
+.gfx ul{list-style:none;padding:0;margin:34px 0 0;display:grid;gap:18px}
+.gfx li{padding-left:20px;position:relative;color:var(--night-dim)}
+.gfx li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--lilac)}
+.gfx li b{color:var(--night-ink);font-weight:600}
+@media(max-width:900px){.gfx{grid-template-columns:1fr}}
+.demo{position:relative;border-radius:36px;overflow:hidden;min-height:540px;padding:26px;display:flex;flex-direction:column;gap:14px;background:#120d36;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);touch-action:manipulation;-webkit-user-select:none;user-select:none;color:#fff;letter-spacing:0}
 .demo .sky{position:absolute;inset:0;z-index:0;background:radial-gradient(40% 50% at 20% 20%,#7c4dff,transparent 70%),radial-gradient(45% 55% at 85% 30%,#2e8bff,transparent 70%),radial-gradient(50% 50% at 50% 100%,#d946ef,transparent 70%),#140f3c;background-size:140% 140%;animation:sky calc(var(--spd,1)*16s) ease-in-out infinite alternate}
 @keyframes sky{to{background-position:100% 100%}}
 .demo canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 .demo>*:not(.sky):not(canvas){position:relative;z-index:2}
-.dclock{font-size:clamp(48px,7vw,64px);font-weight:800;letter-spacing:-.03em;text-align:center;line-height:1;margin-top:6px}
-.dclock small{font-size:20px;font-weight:600;opacity:.8}
+.dclock{font-size:clamp(50px,7vw,66px);font-weight:700;letter-spacing:-.04em;text-align:center;line-height:1;margin-top:6px}
+.dclock small{font-size:20px;font-weight:600;opacity:.8;letter-spacing:0}
 .dhi{text-align:center;color:#e8e4ff;font-weight:600;margin-top:-4px}
 .glass{border-radius:22px;padding:14px 16px;background:rgba(255,255,255,var(--ga,.16));backdrop-filter:blur(var(--blur,10px)) saturate(var(--sat,1.5));-webkit-backdrop-filter:blur(var(--blur,10px)) saturate(var(--sat,1.5));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.18),0 var(--sh,10px) calc(var(--sh,10px)*2.4) rgba(10,5,40,.35)}
 .demo.solid .glass{background:#2a2552;backdrop-filter:none;-webkit-backdrop-filter:none}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.glass small{display:block;font-size:12px;font-weight:700;opacity:.75}
+.glass small{display:block;font-size:12px;font-weight:600;opacity:.75}
 .glass b{font-size:28px;line-height:1.1}
 .glass span{font-size:13px;opacity:.85}
-.dbtn{align-self:center;border:0;border-radius:999px;padding:12px 26px;min-height:44px;font:700 16px 'Plus Jakarta Sans',system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#7c4dff,#3b82f6);cursor:pointer;box-shadow:0 10px 26px rgba(92,64,240,.45)}
+.dbtn{align-self:center;border:0;border-radius:999px;padding:12px 26px;min-height:44px;font:600 16px var(--sans);color:#fff;background:linear-gradient(135deg,#7c4dff,#3b82f6);cursor:pointer;box-shadow:0 10px 26px rgba(92,64,240,.45)}
 .demo.jelly .dbtn.boing{animation:jelly .5s}
 @keyframes jelly{30%{transform:scale(1.18,.84)}50%{transform:scale(.9,1.1)}70%{transform:scale(1.05,.96)}}
 .demo.ring .glass{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.18),0 0 0 1.5px rgba(196,181,253,.55),0 0 28px rgba(139,92,246,.55)}
 .ctrl{margin-top:auto;padding:16px 18px 12px}
 .ctrl .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-.ctrl label{font-weight:700}
-.lvl{font-weight:800;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.22)}
+.ctrl label{font-weight:600}
+.lvl{font-weight:700;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.22)}
 input[type=range]{width:100%;height:44px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
 input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#fde68a,#7c4dff 50%,#f472b6)}
 input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#fde68a,#7c4dff 50%,#f472b6)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.35)}
 input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.35)}
-.marks{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;opacity:.85}
-.hint{font-size:13px;color:#cfc9ff;text-align:center;margin:0}
-@media(max-width:900px){.try .wrap{grid-template-columns:1fr}.demo{min-height:500px;padding:20px}}
+.marks{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;opacity:.85}
+.hint{font-size:13px;color:#cfc9ff;text-align:center}
+
+/* Download */
+.dl h2,.dl .lede{text-align:center}
+.dl .lede{max-width:34em;margin-inline:auto}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:clamp(44px,5vw,64px);align-items:stretch}
+.cards article{position:relative;display:flex;flex-direction:column;gap:12px;background:#fff;border-radius:var(--r-card);padding:30px 20px 24px;scroll-margin-top:90px;box-shadow:0 0 0 1px rgba(0,0,0,.04)}
+.cards article.you{box-shadow:0 0 0 2px var(--violet)}
+.cards article.you::before{content:"Your device";position:absolute;top:-13px;left:50%;transform:translateX(-50%);padding:4px 12px;border-radius:999px;background:var(--violet);color:#fff;font-size:12px;font-weight:600;white-space:nowrap}
+.cards .dev{height:64px;display:flex;align-items:flex-end;justify-content:center;color:var(--ink);margin-bottom:8px}
+.cards .dev svg{height:100%;width:auto;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.cards h3{font-size:26px;letter-spacing:-.03em;text-align:center}
+.cards .ver{text-align:center;color:var(--graphite);font-size:14px;line-height:1.4}
+.cards .ver span{display:block}
+.cards p.how{font-size:15px;color:var(--graphite);line-height:1.45;padding-top:14px;border-top:1px solid var(--mist)}
+.cards p.how b{color:var(--ink);font-weight:600}
+.cards .btn{width:100%;margin-top:auto;padding:0 14px;font-size:16px}
+.cards .stack{display:grid;gap:10px;margin-top:auto}
+.cards .stack .btn{margin-top:0}
+.cards .note{font-size:13px;color:var(--graphite);text-align:center}
+.cards a.note{color:var(--violet)}
+.scan{display:flex;gap:12px;align-items:center;background:var(--mist);border-radius:16px;padding:10px}
+.scan .q{width:84px;height:84px;flex:none;border-radius:10px;overflow:hidden;background:#fff}
+.scan .q svg{display:block;width:100%;height:100%}
+.scan p{font-size:13px;line-height:1.4;color:var(--graphite)}
+.alt{display:flex;gap:6px;align-items:center;background:var(--mist);border-radius:12px;padding:5px 5px 5px 11px}
+.alt code{flex:1;font:12px/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--graphite);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.alt button{min-height:36px;padding:0 12px;border-radius:9px;border:0;background:#fff;color:var(--violet);font:600 13px var(--sans);cursor:pointer;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.bar{height:6px;border-radius:99px;background:var(--mist);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:inherit;background:var(--violet);transition:width .2s}
+.promise{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 34px;margin-top:40px;color:var(--graphite);font-size:15px;list-style:none;padding:0}
+@media(max-width:1100px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}}
+@media(max-width:620px){.cards{grid-template-columns:1fr}}
+@media(pointer:coarse) and (max-width:900px){.scan{display:none}}
+
+/* What's new */
+.tl{list-style:none;margin:clamp(40px,5vw,60px) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+.tl li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;padding:20px 0;border-top:1px solid var(--hair)}
+.tl .v{font-size:15px;font-weight:600;color:var(--graphite)}
+.tl li.new .v{color:var(--violet)}
+.tl b{display:block;font-size:19px;font-weight:600;letter-spacing:-.015em}
+.tl span{color:var(--graphite);font-size:16px}
+.tl-fine{margin-top:22px}
+@media(max-width:760px){.tl{grid-template-columns:1fr}}
+
+/* Questions */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px 80px}
+.faq h2{font-size:clamp(36px,5vw,64px)}
+.qa details{border-bottom:1px solid var(--hair)}
+.qa details:first-child{border-top:1px solid var(--hair)}
+.qa summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-size:19px;font-weight:600;letter-spacing:-.015em;cursor:pointer}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"";flex:none;width:14px;height:14px;background:linear-gradient(currentColor,currentColor) center/14px 1.6px no-repeat,linear-gradient(currentColor,currentColor) center/1.6px 14px no-repeat;transition:transform .3s ease;color:var(--graphite)}
+.qa details[open] summary::after{transform:rotate(45deg)}
+.qa details p{padding:0 40px 24px 0;color:var(--graphite);font-size:17px}
+@media(max-width:860px){.faq{grid-template-columns:1fr}}
+
+/* Footer */
+.foot{background:var(--mist);padding:34px 0 40px;font-size:12px;line-height:1.5;color:var(--graphite)}
+.foot .notes{display:grid;gap:8px;padding-bottom:18px;border-bottom:1px solid var(--hair)}
+.foot .row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;padding-top:18px}
+.foot .row span:first-child{margin-inline-end:auto}
+.foot a{color:var(--ink)}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
-<section class="try" id="try">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="tpg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#3b9cf5"/></linearGradient><symbol id="logo" viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="url(#tpg)"/><ellipse cx="51" cy="55" rx="41" ry="13" transform="rotate(-16 51 55)" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="3.2"/><text x="49" y="69" text-anchor="middle" font-family="system-ui,-apple-system,Roboto,Arial,sans-serif" font-weight="900" font-size="47" fill="#fff" letter-spacing="-2">TP</text><circle cx="81" cy="21" r="5.5" fill="#fff"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></symbol>
+<symbol id="i-tablet" viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="2.4"/><path d="M10.5 18.5h3"/></symbol>
+<symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="10.5" rx="1.6"/><path d="M2.5 18.5h19"/></symbol>
+<symbol id="i-desktop" viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="12.5" rx="1.8"/><path d="M12 16v4M8.5 20.5h7"/></symbol>
+</defs></svg>
+
+<header class="nav" id="nav">
   <div class="wrap">
-    <div class="rv">
-      <p class="kicker">Make it yours</p>
-      <h2>Try the Graphics slider</h2>
-      <p class="intro">TP Browser is made of Liquid Glass. In Settings, one slider picks how much glass and motion you get. Try it here: slide it, then tap the glass.</p>
-      <ul>
-        <li><b>Faster:</b> solid glass and no animations, easy on older phones and battery.</li>
-        <li><b>Max:</b> stronger glass with a soft glow.</li>
-        <li><b>Past Max:</b> sparkles where you tap, jelly buttons, drifting stars, and at Beyond, shooting stars.</li>
-        <li><b>Tonpoon Arcade:</b> TP Blocks is built in. Break, build and fly around a world of blocks, even offline.</li>
+    <a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>TP Browser</a>
+    <nav aria-label="Sections">
+      <a href="#highlights">Highlights</a>
+      <a href="#ai">TP AI</a>
+      <a href="#qr">TP QR</a>
+      <a href="#friends">Friends</a>
+      <a href="#graphics">Graphics</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <a class="btn" href="#download" id="nav-dl">Download</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="narrow">
+    <h1>TP Browser</h1>
+    <p class="tag">The free browser with built-in AI.</p>
+    <p class="sub">Fast and good-looking, with an ad blocker, TP QR codes, friends and games that work offline.</p>
+    <div class="ctas">
+      <a class="btn" href="#download" id="hero-dl"><span>Download for free</span></a>
+      <a class="more" href="#graphics">Try the Graphics slider ›</a>
+    </div>
+  </div>
+  <div class="stage">
+    <figure class="laptop" style="margin:0">
+      <div class="screen"><img src="img/desk-home-2016.webp" srcset="img/desk-home-1008.webp 1008w, img/desk-home-2016.webp 2016w" sizes="(max-width: 1060px) 94vw, 1000px" width="1512" height="945" alt="TP Browser on a computer: the TP Home page with the time, weather, air quality, Focus, TP Shield and favorites, next to a sidebar of tabs" fetchpriority="high"></div>
+      <div class="base"></div>
+    </figure>
+    <figure class="phone" style="margin:0"><img src="img/home.webp" width="390" height="844" alt="TP Browser's home page on an Android phone" fetchpriority="high"></figure>
+  </div>
+  <ul class="platforms" aria-label="Works on">
+    <li><svg aria-hidden="true"><use href="#i-phone"/></svg>Android</li>
+    <li><svg aria-hidden="true"><use href="#i-phone"/></svg>iPhone</li>
+    <li><svg aria-hidden="true"><use href="#i-tablet"/></svg>iPad</li>
+    <li><svg aria-hidden="true"><use href="#i-laptop"/></svg>Mac</li>
+    <li><svg aria-hidden="true"><use href="#i-desktop"/></svg>Windows</li>
+  </ul>
+</section>
+
+<section class="band" id="highlights">
+  <div class="wrap">
+    <div class="hl-head">
+      <h2>Get the highlights.</h2>
+      <a class="more" href="#new">See what's new ›</a>
+    </div>
+    <div class="tiles">
+      <article class="tile ai">
+        <div class="spark" aria-hidden="true">✦</div>
+        <h3>TP AI</h3>
+        <p>Summaries and answers about any page. Free, with nothing to set up.</p>
+        <div class="phone"><img src="img/ai.webp" width="390" height="844" loading="lazy" alt="TP AI summing up an article in TP Browser on Android"></div>
+      </article>
+      <article class="tile shield">
+        <div class="glyph" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5l15 5.5v11.2c0 9.6-6.3 17.4-15 20.3-8.7-2.9-15-10.7-15-20.3V10.5z"/><path d="M17 24.5l5 5 9-10"/></svg></div>
+        <h3>TP Shield</h3>
+        <p>Blocks ads and trackers on every site, and skips YouTube ads.</p>
+      </article>
+      <article class="tile focus">
+        <div class="glyph" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="26" r="16"/><path d="M24 26V16M19 4h10M24 4v6"/></svg></div>
+        <h3>Focus mode</h3>
+        <p>Pauses distracting sites for 25 minutes and keeps your streak going.</p>
+      </article>
+      <article class="tile qr">
+        <h3>TP QR</h3>
+        <p>QR codes in TP's colours. Scan one in TP Browser and it bursts into the TP logo.</p>
+        <div class="phone"><img src="img/tpqr.webp" width="390" height="844" loading="lazy" alt="A TP QR code for a page, shown in TP Browser"></div>
+      </article>
+      <article class="tile arcade">
+        <h3>Tonpoon Arcade</h3>
+        <p>TP Blocks is built in. Break, build and fly around a world of blocks, even offline.</p>
+        <div class="shot"><img src="img/desk-arcade-1600.webp" width="1600" height="1000" loading="lazy" alt="Tonpoon Arcade in TP Browser, with TP Blocks and more games to get"></div>
+      </article>
+      <article class="tile glass">
+        <div class="txt">
+          <h3>Liquid Glass</h3>
+          <p>One slider picks your look, from Fastest to Beyond.</p>
+          <a href="#graphics">Try it here ›</a>
+        </div>
+        <div class="shot"><img src="img/desk-beyond-1008.webp" srcset="img/desk-beyond-1008.webp 1008w, img/desk-beyond-2016.webp 2016w" sizes="(max-width: 640px) 90vw, 520px" width="1008" height="630" loading="lazy" alt="TP Home at the Beyond graphics level, with colourful glass and drifting stars"></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band night" id="ai">
+  <div class="narrow center">
+    <p class="feature">TP AI</p>
+    <h2>Ask about any page.</h2>
+    <p class="lede">Tap ✦ and TP AI reads the page you're on. It sums it up, answers your questions and explains the hard parts.</p>
+  </div>
+  <figure class="window ai-shot" style="margin-bottom:0"><img src="img/desk-ai-2016.webp" srcset="img/desk-ai-1008.webp 1008w, img/desk-ai-2016.webp 2016w" sizes="(max-width: 1120px) 94vw, 1060px" width="1512" height="945" loading="lazy" alt="TP AI open next to an article about how bees make honey, with a three-point summary"></figure>
+  <div class="wrap">
+    <ul class="points four">
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 8h18M7 14h18M7 20h11"/></svg></span><b>Summaries in a tap</b><span>Long articles in a few clear points.</span></li>
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="12" y="4" width="8" height="15" rx="4"/><path d="M7 15a9 9 0 0 0 18 0M16 24v4"/></svg></span><b>Talk to it</b><span>Ask with the mic and it answers out loud. Type and it stays quiet.</span></li>
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="7" y="14" width="18" height="13" rx="3"/><path d="M11 14V10a5 5 0 0 1 10 0v4"/></svg></span><b>Your chats stay with you</b><span>They're saved only on your own device.</span></li>
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 4l3.2 7.6L27 13l-6 5.3L22.6 26 16 21.9 9.4 26 11 18.3 5 13l7.8-1.4z"/></svg></span><b>Free, no setup</b><span>It works as soon as you install TP Browser.</span></li>
+    </ul>
+    <p class="fine center ai-fine">TP AI runs on open AI models, such as OpenAI's gpt-oss and Meta's Llama, served by Groq.</p>
+  </div>
+</section>
+
+<section class="band" id="home-page">
+  <div class="wrap">
+    <div class="split-head">
+      <div>
+        <p class="feature">Home page and TP Shield</p>
+        <h2>Everything at a glance.</h2>
+      </div>
+      <p class="lede">Your home page shows the time, the weather, the air quality and your favorites. TP Shield blocks ads and trackers on every site.</p>
+    </div>
+  </div>
+  <div class="look">
+    <div class="seg" role="group" aria-label="Show TP Browser in">
+      <button type="button" aria-pressed="true" data-look="light">Light</button>
+      <button type="button" aria-pressed="false" data-look="dark">Dark</button>
+    </div>
+  </div>
+  <figure class="look-shot" id="look" style="margin-block:0">
+    <div class="laptop">
+      <div class="screen"><div class="pics">
+        <img src="img/desk-home-2016.webp" srcset="img/desk-home-1008.webp 1008w, img/desk-home-2016.webp 2016w" sizes="(max-width: 1060px) 94vw, 1000px" width="1512" height="945" loading="lazy" alt="TP Home in light mode">
+        <img class="dark" src="img/desk-home-dark-2016.webp" srcset="img/desk-home-dark-1008.webp 1008w, img/desk-home-dark-2016.webp 2016w" sizes="(max-width: 1060px) 94vw, 1000px" width="1512" height="945" loading="lazy" alt="TP Home in dark mode">
+      </div></div>
+      <div class="base"></div>
+    </div>
+  </figure>
+  <div class="wrap">
+    <ul class="points four home-points">
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 4l10 3.7v7.5c0 6.4-4.2 11.6-10 13.5-5.8-1.9-10-7.1-10-13.5V7.7z"/></svg></span><b>TP Shield</b><span>Blocks ads and trackers and skips YouTube ads. Turn it off for one site in a tap.</span></li>
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="12" cy="13" r="5"/><path d="M12 3v2M3 13h2M5.6 6.6l1.4 1.4M18.4 6.6L17 8M10 26h13a5 5 0 0 0 0-10 7 7 0 0 0-11.5 1.5"/></svg></span><b>Weather and air quality</b><span>Today's weather and PM2.5 for your city.</span></li>
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="17" r="10"/><path d="M16 17v-6M13 4h6"/></svg></span><b>Focus mode</b><span>Pauses distracting sites for 25 minutes and keeps your streak.</span></li>
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 7h9a3 3 0 0 1 3 3v16a3 3 0 0 0-3-3H5zM27 7h-7a3 3 0 0 0-3 3v16a3 3 0 0 1 3-3h7z"/></svg></span><b>Reading made easy</b><span>Reader view, Listen to have pages read out loud, Translate, and dark mode for bright sites.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band mist" id="qr">
+  <div class="wrap duo">
+    <div class="phones"><div class="phone"><img src="img/tpqr.webp" width="390" height="844" loading="lazy" alt="Sharing a page as a TP QR code in TP Browser"></div></div>
+    <div>
+      <p class="feature">TP QR</p>
+      <h2>QR codes with a surprise.</h2>
+      <p class="lede">Share any page as a QR code. Switch to TP QR and it gets TP's colours and logo, and only TP Browser can open it.</p>
+      <ul class="points">
+        <li><b>A TP QR animation</b><span>Scan a TP QR in TP Browser and it bursts into sparks that swirl into the TP logo.</span></li>
+        <li><b>Safe links</b><span>TP shows where a link goes before anything opens.</span></li>
+        <li><b>Reads more than links</b><span>Wi-Fi codes, phone numbers, emails, places and PromptPay codes. It can scan a screenshot too.</span></li>
       </ul>
     </div>
-    <div class="demo rv" id="demo" aria-label="A live demo of TP Browser's Graphics slider">
+  </div>
+</section>
+
+<section class="band" id="friends">
+  <div class="wrap duo flip">
+    <div class="phones"><div class="phone"><img src="img/account.webp" width="390" height="844" loading="lazy" alt="A TP account with a friend code, friend requests and a list of friends"></div></div>
+    <div>
+      <p class="feature">TP account</p>
+      <h2>Your friends, on every device.</h2>
+      <p class="lede">Sign in with Google and your favorites and settings match on your phone, iPad and computer. Then add your friends.</p>
+      <ul class="points">
+        <li><b>Friend codes and friend QRs</b><span>Friends type your code or scan your friend QR. Nobody becomes your friend until you say yes.</span></li>
+        <li><b>Send a page to a friend</b><span>It shows up right in their TP Browser.</span></li>
+        <li><b>Private by design</b><span>Your email is never shown. People only see your name and photo if they have your friend code. Block anyone, any time.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band night" id="graphics">
+  <div class="wrap gfx">
+    <div>
+      <p class="feature">Graphics</p>
+      <h2>From Fastest to Beyond.</h2>
+      <p class="lede">TP Browser is made of Liquid Glass. In Settings, one slider picks how much glass and motion you get. Try it here: slide it, then tap the glass.</p>
+      <ul>
+        <li><b>Faster.</b> Solid glass and no animations, easy on older phones and battery.</li>
+        <li><b>Max.</b> Stronger glass with a soft glow.</li>
+        <li><b>Past Max.</b> Sparkles where you tap, jelly buttons, drifting stars, and at Beyond, shooting stars.</li>
+      </ul>
+    </div>
+    <div class="demo" id="demo" aria-label="A live demo of TP Browser's Graphics slider">
       <div class="sky" aria-hidden="true"></div>
       <canvas id="fx" aria-hidden="true"></canvas>
       <div class="dclock" id="dclock">12:41 <small>pm</small></div>
@@ -302,28 +513,72 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
   </div>
 </section>
 
-<style>
-.time{padding:80px 0}
-.time .head{max-width:640px;margin-bottom:36px}
-.time .head p{color:var(--dim);font-size:18px;margin:14px 0 0}
-.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
-.tl li{display:grid;grid-template-columns:74px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line)}
-.tl .v{font-weight:800;color:var(--violet);font-size:15px}
-.tl b{display:block;font-size:17px}
-.tl span{color:var(--dim);font-size:15px}
-.tl .new .v::after{content:"New";display:table;margin-top:6px;padding:2px 9px;border-radius:999px;background:#6d3cff;color:#fff;font-size:12px}
-.time .fine{color:var(--dim);font-size:14px;margin-top:20px}
-.time .head .kicker,.faq .side .kicker{color:var(--violet);font-size:15px;margin:0 0 10px}
-@media(max-width:760px){.tl{grid-template-columns:1fr}}
-</style>
-<section class="time" id="new">
+<section class="band mist dl" id="download">
   <div class="wrap">
-    <div class="head rv">
-      <p class="kicker">Always getting better</p>
-      <h2>What's new, version by version</h2>
-      <p>TP Browser updates itself. When an update finishes, it tells you what's new, and your settings, tabs and favorites stay just as they were.</p>
+    <h2>Get TP Browser.</h2>
+    <p class="lede">Free for Android, iPhone, iPad, Mac and Windows. Once it's installed, TP Browser updates itself and keeps your settings, tabs and favorites.</p>
+    <div class="cards">
+      <article id="get-android">
+        <div class="dev" aria-hidden="true"><svg viewBox="0 0 24 24" style="height:56px"><use href="#i-phone"/></svg></div>
+        <h3>Android</h3>
+        <p class="ver"><span data-ver="android">Version 2.4.7</span><span>Android 7.0 or newer</span></p>
+        <p class="how">Download the app, open it, and allow installing from your browser or Files when Android asks.</p>
+        <div class="scan"><div class="q" id="qr-android"></div><p>On a computer? Scan this with your Android phone's camera to download it there.</p></div>
+        <a class="btn" id="dl-android" href="download/TP-Browser.apk" download="TP-Browser.apk">Download for Android</a>
+      </article>
+      <article id="get-iphone">
+        <div class="dev" aria-hidden="true"><svg viewBox="0 0 40 24" style="height:56px"><g transform="translate(15 0)"><use href="#i-tablet"/></g><g transform="translate(1 3) scale(.85)"><use href="#i-phone"/></g></svg></div>
+        <h3>iPhone and iPad</h3>
+        <p class="ver"><span data-ver="ios">Version 2.5.7</span><span>iOS 15 or newer</span></p>
+        <p class="how">TP Browser isn't on the App Store. If you have SideStore or AltStore, tap yours to add TP Browser, then install it there.</p>
+        <div class="alt"><code id="src">https://raw.githubusercontent.com/kornchapattonpoon/tp-browser-updates/main/ios/altstore.json</code><button id="copy" type="button">Copy</button></div>
+        <div class="stack">
+          <a class="btn" href="sidestore://source?url=https%3A%2F%2Fraw.githubusercontent.com%2Fkornchapattonpoon%2Ftp-browser-updates%2Fmain%2Fios%2Faltstore.json">Add to SideStore</a>
+          <a class="btn ghost" href="altstore://source?url=https%3A%2F%2Fraw.githubusercontent.com%2Fkornchapattonpoon%2Ftp-browser-updates%2Fmain%2Fios%2Faltstore.json">Add to AltStore</a>
+          <a class="note" id="dl-ipa" href="download/TP-Browser.ipa" download="TP-Browser.ipa">Or download the app file (IPA) for Sideloadly</a>
+        </div>
+      </article>
+      <article id="get-mac">
+        <div class="dev" aria-hidden="true"><svg viewBox="0 0 24 24" style="height:64px"><use href="#i-laptop"/></svg></div>
+        <h3>Mac</h3>
+        <p class="ver"><span data-ver="mac">Version 2.4.7</span><span>Macs with Apple chips (M1 or newer), macOS 12 or newer</span></p>
+        <p class="how">Open the download and drag TP Browser into Applications. The first time, open <b>System Settings › Privacy &amp; Security</b> and click <b>Open Anyway</b>.</p>
+        <div class="stack">
+          <a class="btn" id="dl-mac" href="download/TP-Browser-Mac.dmg" download="TP-Browser-Mac.dmg">Download for Mac</a>
+          <span class="note"><span data-size="mac">87 MB</span> download</span>
+        </div>
+      </article>
+      <article id="get-windows">
+        <div class="dev" aria-hidden="true"><svg viewBox="0 0 24 24" style="height:64px"><use href="#i-desktop"/></svg></div>
+        <h3>Windows</h3>
+        <p class="ver"><span data-ver="windows">Version 2.4.7</span><span>Windows 10 or 11 (64-bit)</span></p>
+        <p class="how">Open <b>TP-Browser-Setup.exe</b> and click <b>Install</b>. No administrator needed. If Windows says it protected your PC, click <b>More info › Run anyway</b>.</p>
+        <div class="stack">
+          <a class="btn" id="dl-win" href="#get-windows">Download for Windows</a>
+          <div class="bar" id="win-bar" hidden><i></i></div>
+          <span class="note" id="win-note"><span data-size="windows">107 MB</span> download</span>
+        </div>
+      </article>
     </div>
-    <ol class="tl rv" reversed>
+    <ul class="promise">
+      <li>Downloads come straight from this website</li>
+      <li>Always the newest version</li>
+      <li>Your settings stay the same after updates</li>
+      <li>Free, with no ads</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="new">
+  <div class="wrap">
+    <div class="split-head">
+      <div>
+        <p class="feature">What's new</p>
+        <h2>Always getting better.</h2>
+      </div>
+      <p class="lede">TP Browser updates itself. When an update finishes, it tells you what's new, and your settings, tabs and favorites stay just as they were.</p>
+    </div>
+    <ol class="tl" reversed>
       <li class="new"><span class="v">Windows</span><div><b>TP Browser for Windows</b><span>Everything from the Mac on Windows 10 and 11: TP AI, TP accounts and friends, the QR scanner, TP QR, Tonpoon Arcade and Liquid Glass. It updates itself too.</span></div></li>
       <li><span class="v">Mac</span><div><b>Everything on the Mac too</b><span>TP Browser for Mac 2.4.7 has TP accounts and friends, the QR scanner, TP QR, Tonpoon Arcade, Liquid Glass and Graphics.</span></div></li>
       <li><span class="v">2.4.7</span><div><b>TP accounts and friends</b><span>Sign in with Google, friend codes and friend QRs, and sending pages to friends.</span></div></li>
@@ -337,107 +592,17 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
       <li><span class="v">2.1.3</span><div><b>Update completed</b><span>TP tells you when an update is done and shows what's new.</span></div></li>
       <li><span class="v">2.1.0</span><div><b>TP AI arrives</b><span>A free assistant that summarizes pages and answers questions, and TP Browser starts updating itself.</span></div></li>
     </ol>
-    <p class="fine">Version numbers are Android's. iPhone and iPad got the same features in versions 2.5.0 to 2.5.7, and the Mac and Windows got all of them in 2.4.7.</p>
+    <p class="fine tl-fine">Version numbers are Android's. iPhone and iPad got the same features in versions 2.5.0 to 2.5.7, and the Mac and Windows got all of them in 2.4.7.</p>
   </div>
 </section>
 
-<style>
-.dl{background:var(--night);color:#fff;padding:80px 0;position:relative;overflow:hidden;isolation:isolate}
-.dl::before{content:"";position:absolute;z-index:-1;width:700px;height:700px;left:50%;top:-360px;transform:translateX(-50%);border-radius:50%;background:#5b34e6;filter:blur(90px);opacity:.6}
-.dl h2{text-align:center}
-.dl .sub{text-align:center;color:#cfc9ff;font-size:18px;margin:14px auto 40px;max-width:52ch}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}
-.cards article{position:relative;background:rgba(255,255,255,.07);border-radius:26px;padding:26px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);display:flex;flex-direction:column;gap:12px;scroll-margin-top:90px;transition:box-shadow .3s,background .3s}
-.cards article.you{background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 2px #a78bfa,0 20px 50px rgba(92,64,240,.35)}
-.cards article.you::before{content:"Your device";position:absolute;top:-12px;left:24px;padding:3px 12px;border-radius:999px;background:#a78bfa;color:#1d1450;font-size:13px;font-weight:800}
-.cards h3{font-size:24px}
-.cards .ver{color:#b7b0ef;font-size:14.5px;font-weight:600;margin:0}
-.cards p{margin:0;color:#e3dfff;font-size:15.5px}
-.cards .btn{margin-top:auto;width:100%}
-.scan{display:flex;gap:14px;align-items:center;background:rgba(0,0,0,.22);border-radius:18px;padding:12px}
-.scan .q{width:104px;height:104px;flex:none;border-radius:12px;overflow:hidden;background:#fff}
-.scan .q svg{display:block;width:100%;height:100%}
-.scan p{font-size:14px;color:#d9d4ff}
-.alt{display:flex;gap:8px;align-items:center;background:rgba(0,0,0,.25);border-radius:14px;padding:6px 6px 6px 12px}
-.alt code{flex:1;font-size:12.5px;color:#d9d4ff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.alt button{min-height:44px;padding:0 14px;border-radius:10px;border:0;background:#fff;color:#3f2bbd;font:700 14px 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer}
-.cards .link{color:#cfc9ff;font-size:14.5px;text-align:center}
-.cards .bar{height:8px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
-.cards .bar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#a78bfa,#7dd3fc);transition:width .2s}
-.cards .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
-.cards .two .btn{margin-top:0;padding-inline:10px}
-.cards a.link{text-decoration:underline;text-underline-offset:3px}
-.cards p b{color:#fff}
-.upd{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin-top:34px;color:#cfc9ff;font-size:15px}
-.upd span{display:flex;align-items:center;gap:7px}
-.upd span::before{content:"";width:7px;height:7px;border-radius:50%;background:#8ee6b4}
-@media(max-width:900px){.cards{grid-template-columns:1fr}}
-@media(pointer:coarse) and (max-width:900px){.scan{display:none}}
-</style>
-<section class="dl" id="download">
-  <div class="wrap">
-    <h2>Get TP Browser</h2>
-    <p class="sub">Free for Android, iPhone, iPad, Mac and Windows. Once it's installed, TP Browser updates itself and keeps your settings, tabs and favorites.</p>
-    <div class="cards">
-      <article id="get-android">
-        <h3>Android</h3>
-        <p class="ver"><span data-ver="android">Version 2.4.7</span> · Android 7.0 or newer</p>
-        <p>Download the app, open it, and allow installing from your browser or Files when Android asks.</p>
-        <div class="scan"><div class="q" id="qr-android"></div><p>On a computer? Scan this with your Android phone's camera to download TP Browser there.</p></div>
-        <a class="btn main" id="dl-android" href="download/TP-Browser.apk" download="TP-Browser.apk">Download for Android</a>
-      </article>
-      <article id="get-iphone">
-        <h3>iPhone and iPad</h3>
-        <p class="ver"><span data-ver="ios">Version 2.5.7</span> · iOS 15 or newer</p>
-        <p>TP Browser isn't on the App Store. If you have SideStore or AltStore, tap yours to add TP Browser to it, then install it there.</p>
-        <div class="two">
-          <a class="btn main" href="sidestore://source?url=https%3A%2F%2Fraw.githubusercontent.com%2Fkornchapattonpoon%2Ftp-browser-updates%2Fmain%2Fios%2Faltstore.json">Add to SideStore</a>
-          <a class="btn main" href="altstore://source?url=https%3A%2F%2Fraw.githubusercontent.com%2Fkornchapattonpoon%2Ftp-browser-updates%2Fmain%2Fios%2Faltstore.json">Add to AltStore</a>
-        </div>
-        <div class="alt"><code id="src">https://raw.githubusercontent.com/kornchapattonpoon/tp-browser-updates/main/ios/altstore.json</code><button id="copy" type="button">Copy</button></div>
-        <a class="link" id="dl-ipa" href="download/TP-Browser.ipa" download="TP-Browser.ipa">Or download the app file (IPA) for Sideloadly</a>
-      </article>
-      <article id="get-mac">
-        <h3>Mac</h3>
-        <p class="ver"><span data-ver="mac">Version 2.4.7</span> · Macs with Apple chips (M1 or newer)</p>
-        <p>Open the download and drag TP Browser into Applications. The first time, macOS asks: open <b>System Settings › Privacy &amp; Security</b> and click <b>Open Anyway</b>.</p>
-        <a class="btn main" id="dl-mac" href="download/TP-Browser-Mac.dmg" download="TP-Browser-Mac.dmg">Download for Mac</a>
-        <span class="link"><span data-size="mac">87 MB</span> · macOS 12 or newer</span>
-      </article>
-      <article id="get-windows">
-        <h3>Windows</h3>
-        <p class="ver"><span data-ver="windows">Version 2.4.7</span> · Windows 10 or 11 (64-bit)</p>
-        <p>Open <b>TP-Browser-Setup.exe</b> and click <b>Install</b>. No administrator needed. If Windows says it protected your PC, click <b>More info › Run anyway</b>.</p>
-        <a class="btn main" id="dl-win" href="#get-windows">Download for Windows</a>
-        <div class="bar" id="win-bar" hidden><i></i></div>
-        <span class="link" id="win-note"><span data-size="windows">107 MB</span> · Windows 10 or 11</span>
-      </article>
+<section class="band mist" id="faq" style="padding-top:var(--pad)">
+  <div class="wrap faq">
+    <div>
+      <h2>Good to know.</h2>
+      <p class="lede">The things people ask before they install.</p>
     </div>
-    <div class="upd"><span>Downloads come straight from this website</span><span>Always the newest version</span><span>Your settings stay the same after updates</span><span>Free, with no ads</span></div>
-  </div>
-</section>
-
-<style>
-.faq{padding:80px 0}
-.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}
-.faq .side p{color:var(--dim);font-size:18px;margin:14px 0 0}
-.qs{display:grid;gap:10px}
-.qs details{background:var(--card);border-radius:20px;box-shadow:0 1px 2px rgba(25,20,60,.05),0 8px 22px rgba(25,20,60,.05)}
-.qs summary{list-style:none;cursor:pointer;padding:18px 54px 18px 20px;font-weight:700;font-size:17px;position:relative;min-height:44px}
-.qs summary::-webkit-details-marker{display:none}
-.qs summary::after{content:"";position:absolute;right:22px;top:50%;width:10px;height:10px;margin-top:-8px;border-right:2.5px solid var(--violet);border-bottom:2.5px solid var(--violet);transform:rotate(45deg);transition:transform .25s}
-.qs details[open] summary::after{transform:rotate(225deg);margin-top:-3px}
-.qs details p{margin:0;padding:0 20px 20px;color:var(--dim)}
-@media(max-width:860px){.faq .wrap{grid-template-columns:1fr;gap:24px}}
-</style>
-<section class="faq" id="faq">
-  <div class="wrap">
-    <div class="side rv">
-      <p class="kicker">Questions</p>
-      <h2>Good to know</h2>
-      <p>The things people ask before they install.</p>
-    </div>
-    <div class="qs rv">
+    <div class="qa">
       <details open><summary>Is TP Browser free?</summary><p>Yes. TP Browser shows no ads of its own, and TP AI is free too.</p></details>
       <details><summary>Is it safe to install?</summary><p>Every Android version is signed with TP Browser's own key, so your phone only accepts updates that really come from TP Browser, and TP checks each download before it installs. The first time, Android asks you to allow installing from your browser or Files. That's normal for apps from outside the Play Store.</p></details>
       <details><summary>Why isn't it on the App Store or Play Store?</summary><p>TP Browser is made by Tonpoon and shared here directly. On iPhone and iPad you install it with SideStore or AltStore and your own Apple ID, and they keep it working.</p></details>
@@ -450,23 +615,23 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
     </div>
   </div>
 </section>
+</main>
 
-<style>
-.foot{padding:36px 0 44px;color:var(--dim);font-size:14.5px;border-top:1px solid var(--line)}
-.foot .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
-.foot .who{font-weight:700;color:var(--ink);margin-inline-end:auto;display:flex;align-items:center;gap:10px}
-.foot svg{width:30px;height:30px}
-</style>
 <footer class="foot">
   <div class="wrap">
-    <span class="who"><svg aria-hidden="true"><use href="#logo"/></svg>TP Browser, made by Tonpoon</span>
-    <a href="https://github.com/kornchapattonpoon/tp-browser-updates">Updates on GitHub</a>
-    <a href="#new">What's new</a>
-    <a href="#download">Download</a>
-    <span>Screens show sample names and content.</span>
+    <div class="notes">
+      <p>Screens show sample names and content.</p>
+      <p>TP AI runs on open AI models, such as OpenAI's gpt-oss and Meta's Llama, served by Groq. TP Browser isn't made by, or connected with, Apple, Google, Microsoft or the makers of these AI models.</p>
+    </div>
+    <div class="row">
+      <span>TP Browser, made by Tonpoon.</span>
+      <a href="#new">What's new</a>
+      <a href="#download">Download</a>
+      <a href="#faq">Questions</a>
+      <a href="https://github.com/kornchapattonpoon/tp-browser-updates">Updates on GitHub</a>
+    </div>
   </div>
 </footer>
-
 <script src="js/qr.js"></script>
 <script>
 {
@@ -608,20 +773,18 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
     setTimeout(() => (copy.textContent = 'Copy'), 2000);
   });
 
-  // Sections glide in as you scroll to them.
-  const rv = document.querySelectorAll('.rv');
-  if (!still && 'IntersectionObserver' in window) {
-    const seen = new IntersectionObserver((list) => list.forEach((en) => {
-      if (en.isIntersecting) {
-        en.target.classList.add('in');
-        seen.unobserve(en.target);
-      }
-    }), { rootMargin: '0px 0px -8% 0px' });
-    rv.forEach((n) => (n.getBoundingClientRect().top < innerHeight ? n.classList.add('in') : seen.observe(n)));
-  } else {
-    rv.forEach((n) => n.classList.add('in'));
-  }
-
+  // The bar at the top gets a hairline once you scroll.
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  // Light and dark: the same TP Home, side by side.
+  const look = document.getElementById('look');
+  document.querySelectorAll('[data-look]').forEach((b) => b.addEventListener('click', () => {
+    const dark = b.dataset.look === 'dark';
+    look.classList.toggle('is-dark', dark);
+    document.querySelectorAll('[data-look]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  }));
   // The live Graphics slider.
   const demo = document.getElementById('demo');
   const range = document.getElementById('gfx');
