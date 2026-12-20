@@ -23,20 +23,20 @@
     "needs": "Macs with Apple chips (M1 or newer), macOS 12 or newer"
   },
   "windows": {
-    "version": "2.4.7",
+    "version": "2.4.8",
     "file": "TP-Browser-Setup.exe",
-    "sha256": "15f38ca8e6722cf7708b4fd731491f542a523d3ad4c39d9cf1029ed54072e295",
-    "size": 112639215,
+    "sha256": "9e6aed782e90c5bf05a4836d26323933ecfc88a19a85f1b95b986b44ab3cbeac",
+    "size": 112624514,
     "parts": [
       {
         "file": "TP-Browser-Windows-Setup.part1",
-        "sha256": "24a4081e3eb817e9499f326f6ce73ee0cfc12120aec58e9b6c5aaf1740d5a6d2",
-        "size": 56319608
+        "sha256": "66a3eb11a1fb35aaabf8ceda03fe1bf85477ef5c1993b7d9a83a8d3231d8c396",
+        "size": 56312257
       },
       {
         "file": "TP-Browser-Windows-Setup.part2",
-        "sha256": "f9807d16806bcc0879fb496206006aa06ac23e04680bf746491c5ac8d1c3a4bc",
-        "size": 56319607
+        "sha256": "939ef682dde21c293c72a40e23fe279675458ffde82c221d8fef2f3b056762d8",
+        "size": 56312257
       }
     ],
     "needs": "Windows 10 or 11 (64-bit)"
