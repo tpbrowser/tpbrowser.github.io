@@ -1,13 +1,13 @@
 {
   "android": {
-    "version": "2.4.9",
+    "version": "2.5.0",
     "file": "TP-Browser.apk",
-    "sha256": "b4dd4d938aa1aedfb36c687e790ae82c83a59d852b48f0dce2ded0888791838e",
-    "size": 542471,
+    "sha256": "9683ac9a56e5b4b7cbad0e1273d494e7e63c0a7f8f7ead1617a767e009cf1bbe",
+    "size": 544230,
     "needs": "Android 7.0 or newer"
   },
   "ios": {
-    "version": "2.5.9",
+    "version": "2.6.0",
     "app": "2.5.8",
     "file": "TP-Browser.ipa",
     "sha256": "80a40f963eac57d4c55101ac1c9c284ac3ed85e89793627832c0025e118b4e99",
