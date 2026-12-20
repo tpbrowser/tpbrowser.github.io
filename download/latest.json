@@ -1,17 +1,17 @@
 {
   "android": {
-    "version": "2.5.0",
+    "version": "2.5.1",
     "file": "TP-Browser.apk",
-    "sha256": "9683ac9a56e5b4b7cbad0e1273d494e7e63c0a7f8f7ead1617a767e009cf1bbe",
-    "size": 544230,
+    "sha256": "8d692e5b2f5b74127c77ad53e80beca82492ad6676dcf901dd021d5d455c9727",
+    "size": 518109,
     "needs": "Android 7.0 or newer"
   },
   "ios": {
-    "version": "2.6.0",
-    "app": "2.5.8",
+    "version": "2.6.1",
+    "app": "2.5.9",
     "file": "TP-Browser.ipa",
-    "sha256": "80a40f963eac57d4c55101ac1c9c284ac3ed85e89793627832c0025e118b4e99",
-    "size": 426659,
+    "sha256": "0ed052a14d118854a70f86253e8ef3b7e4098eb0914800a23b2016711d35d3a2",
+    "size": 402174,
     "source": "https://raw.githubusercontent.com/kornchapattonpoon/tp-browser-updates/main/ios/altstore.json",
     "needs": "iOS 15 or newer"
   },
@@ -23,20 +23,20 @@
     "needs": "Macs with Apple chips (M1 or newer), macOS 12 or newer"
   },
   "windows": {
-    "version": "2.4.8",
+    "version": "2.5.1",
     "file": "TP-Browser-Setup.exe",
-    "sha256": "9e6aed782e90c5bf05a4836d26323933ecfc88a19a85f1b95b986b44ab3cbeac",
-    "size": 112624514,
+    "sha256": "f72c7b1f39ee0b1c03093d86dd576937cd47fb5714751bdc934482fc59c25435",
+    "size": 112603327,
     "parts": [
       {
         "file": "TP-Browser-Windows-Setup.part1",
-        "sha256": "66a3eb11a1fb35aaabf8ceda03fe1bf85477ef5c1993b7d9a83a8d3231d8c396",
-        "size": 56312257
+        "sha256": "74af653346e4375b8ab548db2362bb76b8e2a055cb19a5d4157d47f2ad17d877",
+        "size": 56301664
       },
       {
         "file": "TP-Browser-Windows-Setup.part2",
-        "sha256": "939ef682dde21c293c72a40e23fe279675458ffde82c221d8fef2f3b056762d8",
-        "size": 56312257
+        "sha256": "34ae420735c0d191189823dbc1f058ca62337da727ef73198f4ed5d29bdafb5f",
+        "size": 56301663
       }
     ],
     "needs": "Windows 10 or 11 (64-bit)"
