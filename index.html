@@ -185,6 +185,7 @@ h1,h2,h3,.tag{text-wrap:balance}
 .look{display:flex;justify-content:center;margin:clamp(44px,5vw,64px) 0 26px}
 .seg{display:inline-flex;padding:4px;border-radius:999px;background:var(--mist);box-shadow:inset 0 0 0 1px rgba(0,0,0,.05)}
 .seg button{min-height:40px;padding:0 22px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:500 15px var(--sans);cursor:pointer;transition:background-color .25s,box-shadow .25s}
+.mist .seg{background:#fff}
 .seg button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.06)}
 .look-shot{position:relative;width:min(1000px,94vw);margin:0 auto}
 .look-shot .pics{position:relative}
@@ -317,6 +318,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
     <nav aria-label="Sections">
       <a href="#highlights">Highlights</a>
       <a href="#ai">TP AI</a>
+      <a href="#study">TP Study</a>
       <a href="#qr">TP QR</a>
       <a href="#friends">Friends</a>
       <a href="#graphics">Graphics</a>
@@ -416,7 +418,24 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
   </div>
 </section>
 
-<section class="band" id="home-page">
+<section class="band" id="study">
+  <div class="wrap duo">
+    <div class="phones"><div class="phone"><img src="img/study.webp" width="390" height="844" loading="lazy" alt="A TP Study set about photosynthesis: 10 flashcards, 25% learned, with Flashcards and Quiz buttons and the list of cards"></div></div>
+    <div>
+      <p class="feature">TP Study</p>
+      <h2>Turn any page into flashcards.</h2>
+      <p class="lede">Reading something for school? TP AI makes flashcards and a quiz from the page, a topic or your own notes, in Thai or English.</p>
+      <ul class="points">
+        <li><b>Remember for longer</b><span>Cards you know come back later and cards you miss come back sooner, so a few minutes a day is enough.</span></li>
+        <li><b>Quizzes that explain</b><span>See the right answer and why, try the ones you missed, and beat your best score.</span></li>
+        <li><b>A daily streak</b><span>Study a little every day and watch your 🔥 streak grow.</span></li>
+      </ul>
+      <p class="fine" style="margin-top:28px">On Android, iPhone and iPad. Your sets are saved on your device.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band mist" id="home-page">
   <div class="wrap">
     <div class="split-head">
       <div>
@@ -451,7 +470,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
   </div>
 </section>
 
-<section class="band mist" id="qr">
+<section class="band" id="qr">
   <div class="wrap duo">
     <div class="phones"><div class="phone"><img src="img/tpqr.webp" width="390" height="844" loading="lazy" alt="Sharing a page as a TP QR code in TP Browser"></div></div>
     <div>
@@ -467,7 +486,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
   </div>
 </section>
 
-<section class="band" id="friends">
+<section class="band mist" id="friends">
   <div class="wrap duo flip">
     <div class="phones"><div class="phone"><img src="img/account.webp" width="390" height="844" loading="lazy" alt="A TP account with a friend code, friend requests and a list of friends"></div></div>
     <div>
@@ -524,7 +543,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
       <article id="get-android">
         <div class="dev" aria-hidden="true"><svg viewBox="0 0 24 24" style="height:56px"><use href="#i-phone"/></svg></div>
         <h3>Android</h3>
-        <p class="ver"><span data-ver="android">Version 2.5.1</span><span>Android 7.0 or newer</span></p>
+        <p class="ver"><span data-ver="android">Version 2.5.2</span><span>Android 7.0 or newer</span></p>
         <p class="how">Download the app, open it, and allow installing from your browser or Files when Android asks.</p>
         <div class="scan"><div class="q" id="qr-android"></div><p>On a computer? Scan this with your Android phone's camera to download it there.</p></div>
         <a class="btn" id="dl-android" href="download/TP-Browser.apk" download="TP-Browser.apk">Download for Android</a>
@@ -532,7 +551,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
       <article id="get-iphone">
         <div class="dev" aria-hidden="true"><svg viewBox="0 0 40 24" style="height:56px"><g transform="translate(15 0)"><use href="#i-tablet"/></g><g transform="translate(1 3) scale(.85)"><use href="#i-phone"/></g></svg></div>
         <h3>iPhone and iPad</h3>
-        <p class="ver"><span data-ver="ios">Version 2.6.1</span><span>iOS 15 or newer</span></p>
+        <p class="ver"><span data-ver="ios">Version 2.6.2</span><span>iOS 15 or newer</span></p>
         <p class="how">TP Browser isn't on the App Store. If you have SideStore or AltStore, tap yours to add TP Browser, then install it there.</p>
         <div class="alt"><code id="src">https://raw.githubusercontent.com/kornchapattonpoon/tp-browser-updates/main/ios/altstore.json</code><button id="copy" type="button">Copy</button></div>
         <div class="stack">
@@ -582,7 +601,8 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
       <p class="lede">TP Browser updates itself. When an update finishes, it tells you what's new, and your settings, tabs and favorites stay just as they were.</p>
     </div>
     <ol class="tl" reversed>
-      <li class="new"><span class="v">Windows</span><div><b>TP Browser for Windows</b><span>Everything from the Mac on Windows 10 and 11: TP AI, TP accounts and friends, the QR scanner, TP QR, Tonpoon Arcade and Liquid Glass. It updates itself too.</span></div></li>
+      <li class="new"><span class="v">2.5.2</span><div><b>TP Study</b><span>TP AI turns a page, a topic or your notes into flashcards and a quiz, with review days, streaks and best scores.</span></div></li>
+      <li><span class="v">Windows</span><div><b>TP Browser for Windows</b><span>Everything from the Mac on Windows 10 and 11: TP AI, TP accounts and friends, the QR scanner, TP QR, Tonpoon Arcade and Liquid Glass. It updates itself too.</span></div></li>
       <li><span class="v">Mac</span><div><b>Everything on the Mac too</b><span>TP Browser for Mac 2.4.7 has TP accounts and friends, the QR scanner, TP QR, Tonpoon Arcade, Liquid Glass and Graphics.</span></div></li>
       <li><span class="v">2.4.7</span><div><b>TP accounts and friends</b><span>Sign in with Google, friend codes and friend QRs, and sending pages to friends.</span></div></li>
       <li><span class="v">2.4.6</span><div><b>Graphics past Max</b><span>Ultra, Extreme, Insane, Cosmic and Beyond.</span></div></li>
@@ -595,7 +615,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
       <li><span class="v">2.1.3</span><div><b>Update completed</b><span>TP tells you when an update is done and shows what's new.</span></div></li>
       <li><span class="v">2.1.0</span><div><b>TP AI arrives</b><span>A free assistant that summarizes pages and answers questions, and TP Browser starts updating itself.</span></div></li>
     </ol>
-    <p class="fine tl-fine">Version numbers are Android's. iPhone and iPad got the same features in versions 2.5.0 to 2.5.7, and the Mac and Windows got all of them in 2.4.7.</p>
+    <p class="fine tl-fine">Version numbers are Android's. iPhone and iPad got the same features in their own versions 2.5.0 to 2.6.2. The Mac and Windows got everything up to TP accounts in 2.4.7.</p>
   </div>
 </section>
 
@@ -611,6 +631,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
       <details><summary>Why isn't it on the App Store or Play Store?</summary><p>TP Browser is made by Tonpoon and shared here directly. On iPhone and iPad you install it with SideStore or AltStore and your own Apple ID, and they keep it working.</p></details>
       <details><summary>Do I need a TP account?</summary><p>No. Everything works without one. A TP account adds the same favorites and settings on all your devices, and friends.</p></details>
       <details><summary>What does TP AI see?</summary><p>Only what you ask it about. When you ask about a page, its text goes to the AI service, Groq, to write the answer. Your chats are saved only on your own device.</p></details>
+      <details><summary>What does TP Study send to TP AI?</summary><p>Only what you choose to study. The page’s text, your topic or your notes go to the AI service, Groq, to write the cards and quiz. Your sets, scores and streak are saved only on your own device.</p></details>
       <details><summary>Will an update reset my stuff?</summary><p>No. Your settings, tabs, favorites and TP AI chats stay the same. TP tells you when an update is done and what's new.</p></details>
       <details><summary>Which devices work?</summary><p>Android phones and tablets with Android 7.0 or newer, iPhones and iPads with iOS 15 or newer, Macs with Apple chips (M1 or newer) on macOS 12 or newer, and Windows 10 or 11 PCs (64-bit).</p></details>
       <details><summary>My Mac says it can't check TP Browser. What do I do?</summary><p>That's because TP Browser isn't from the App Store. Open System Settings › Privacy &amp; Security, scroll down and click Open Anyway next to TP Browser. You only do this once, and after that TP Browser updates itself.</p></details>
